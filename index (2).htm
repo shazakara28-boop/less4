@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>🎮 لعبة السكري التفاعلية</title>
+
+<style>
+body {
+    font-family: "Segoe UI", Tahoma;
+    margin: 0;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.container {
+    width: 90%;
+    max-width: 950px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+h2 {
+    color: #5f27cd;
+}
+
+/* أزرار */
+button {
+    padding: 12px 22px;
+    margin: 5px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
+}
+
+.check { background: linear-gradient(135deg,#43e97b,#38f9d7); color:#000; }
+.send { background: linear-gradient(135deg,#ff758c,#ff7eb3); }
+
+button:hover { transform: scale(1.05); }
+
+/* الجدول */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+}
+
+th {
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    color: white;
+    padding: 12px;
+}
+
+.row1 td { background: #fce4ec; }
+.row2 td { background: #e3f2fd; }
+.row3 td { background: #e8f5e9; }
+.row4 td { background: #fff3e0; }
+
+td {
+    border: 1px solid #ddd;
+    padding: 12px;
+}
+
+.select {
+    width: 95%;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+/* التصحيح */
+.correct {
+    background: #2ecc71 !important;
+    color: white;
+}
+
+.wrong {
+    background: #e74c3c !important;
+    color: white;
+}
+
+/* التقارير */
+#result, #feedback, #report {
+    margin-top: 15px;
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #f1f2f6;
+}
+
+/* فيت 100 */
+.vit100 {
+    color: gold;
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🎮 نشاط أنواع السكري</h2>
+
+<table>
+<tr>
+<th></th>
+<th>النوع الأول</th>
+<th>النوع الثاني</th>
+</tr>
+
+<tr class="row1">
+<td>الآلية</td>
+<td><select class="select" data-answer="1">
+<option value="">اختر</option>
+<option value="0">مقاومة الأنسولين</option>
+<option value="1">انخفاض أو عدم إنتاج الأنسولين</option>
+</select></td>
+
+<td><select class="select" data-answer="0">
+<option value="">اختر</option>
+<option value="0">مقاومة جزئية</option>
+<option value="1">توقف البنكرياس</option>
+</select></td>
+</tr>
+
+<tr class="row2">
+<td>عوامل الخطر</td>
+<td><select class="select" data-answer="0">
+<option value="">اختر</option>
+<option value="0">وراثي</option>
+<option value="1">سمنة</option>
+</select></td>
+
+<td><select class="select" data-answer="1">
+<option value="">اختر</option>
+<option value="0">وراثي فقط</option>
+<option value="1">سمنة وقلة حركة</option>
+</select></td>
+</tr>
+
+<tr class="row3">
+<td>الأشخاص المصابون</td>
+<td><select class="select" data-answer="1">
+<option value="">اختر</option>
+<option value="0">البالغون</option>
+<option value="1">الأطفال</option>
+</select></td>
+
+<td><select class="select" data-answer="0">
+<option value="">اختر</option>
+<option value="0">البالغون</option>
+<option value="1">الأطفال</option>
+</select></td>
+</tr>
+
+<tr class="row4">
+<td>المعدل</td>
+<td><select class="select" data-answer="0">
+<option value="">اختر</option>
+<option value="0">5%</option>
+<option value="1">95%</option>
+</select></td>
+
+<td><select class="select" data-answer="1">
+<option value="">اختر</option>
+<option value="0">5%</option>
+<option value="1">95%</option>
+</select></td>
+</tr>
+</table>
+
+<button class="check" onclick="checkAnswers()">✅ تحقق</button>
+
+<div id="result"></div>
+<div id="feedback"></div>
+<div id="report"></div>
+
+<button class="send" onclick="sendReport()">📩 إرسال التقرير للمعلمة</button>
+
+</div>
+
+<script>
+
+function checkAnswers() {
+
+    let selects = document.querySelectorAll(".select");
+    let score = 0;
+    let wrongCount = 0;
+
+    selects.forEach(sel => {
+        let correct = sel.dataset.answer;
+        let value = sel.value;
+
+        sel.classList.remove("correct","wrong");
+
+        if (value === "") return;
+
+        if (value === correct) {
+            sel.classList.add("correct");
+            score++;
+        } else {
+            sel.classList.add("wrong");
+            wrongCount++;
+        }
+    });
+
+    let percent = (score / selects.length) * 100;
+
+    let feedback = "";
+
+    if (percent === 100) {
+        feedback = "🏆 فيت 100! إتقان كامل للمفاهيم 🧬";
+    } else if (percent >= 70) {
+        feedback = "👍 ممتاز، لكن يوجد بعض الأخطاء البسيطة";
+    } else {
+        feedback = "📘 يحتاج مراجعة قوية للمفاهيم الأساسية";
+    }
+
+    document.getElementById("result").innerHTML =
+        "🏆 الدرجة: " + score + " / " + selects.length;
+
+    document.getElementById("feedback").innerHTML =
+        "💬 التغذية الراجعة: " + feedback;
+
+    document.getElementById("report").innerHTML =
+        "📊 تقرير النشاط: <br>" +
+        "✔ الإجابات الصحيحة: " + score + "<br>" +
+        "❌ الأخطاء: " + wrongCount + "<br>" +
+        "📈 النسبة: " + percent.toFixed(0) + "%";
+
+    window.lastReport = {
+        score: score,
+        total: selects.length,
+        percent: percent.toFixed(0),
+        feedback: feedback
+    };
+}
+
+function sendReport() {
+
+    if (!window.lastReport) {
+        alert("⚠️ يرجى حل النشاط أولاً");
+        return;
+    }
+
+    let text =
+`📩 تقرير طالبة - نشاط السكري
+
+🏆 الدرجة: ${window.lastReport.score} / ${window.lastReport.total}
+📈 النسبة: ${window.lastReport.percent}%
+💬 التغذية الراجعة: ${window.lastReport.feedback}
+
+🧬 ملاحظة: تم تنفيذ النشاط إلكترونياً`;
+
+    alert("📤 تم تجهيز التقرير لإرساله للمعلمة:\n\n" + text);
+}
+
+</script>
+
+</body>
+</html>
